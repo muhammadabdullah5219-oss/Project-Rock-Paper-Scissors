@@ -13,3 +13,9 @@ function computerChoice(){
         return "Scissors"
     }
 }
+
+function humanChoice(){
+    let val = prompt("Enter Your Value: ")
+    return String(val).charAt(0).toUpperCase + String(val).slice(1).toLowerCase
+    
+}
