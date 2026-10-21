@@ -1,5 +1,6 @@
 let humanScore = 0
 let computerScore = 0
+let roundNumber = 0
 
 function computerChoice() {
     let num = Math.floor(Math.random() * 3)
@@ -70,11 +71,19 @@ function playRound(func1, func2) {
         winnerName="(No)"
     }
 
+    console.log(`:---Round Number is ${roundNumber}---:`)
     console.log("Human Score is : " + humanScore)
     console.log("You uses " + human)
     console.log("Computer Score is : "+ computerScore)
     console.log("Computer uses "+ computer)
     console.log(`Winner is ${winnerName} : ${logicLine} `)
 }
-playRound(humanChoice,computerChoice)
+
+function playGame(){
+    for(i=1;i<6;i++){
+        roundNumber += 1
+        playRound(humanChoice,computerChoice)
+    }
+}
+
 
