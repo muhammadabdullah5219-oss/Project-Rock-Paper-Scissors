@@ -71,7 +71,7 @@ function playRound(func1, func2) {
         winnerName="(No)"
     }
 
-    console.log(`:---Round Number is ${roundNumber}---:`)
+    console.log(`:---Round-${roundNumber}---:`)
     console.log("Human Score is : " + humanScore)
     console.log("You uses " + human)
     console.log("Computer Score is : "+ computerScore)
