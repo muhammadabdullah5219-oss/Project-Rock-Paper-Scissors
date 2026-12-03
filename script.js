@@ -2,8 +2,29 @@ let humanScore = 0
 let computerScore = 0
 let roundNumber = 0
 let final = null
+let humanBtnChoice = null
+
+const btnRock = document.querySelector("#btnRock" )
+const btnPaper = document.querySelector("#btnPaper")
+const btnScissors = document.querySelector("#btnScissors")
+const logResult = document.querySelector("#log")
+
+btnRock.addEventListener("click",()=>{
+    humanBtnChoice="Rock"
+    playRound(humanBtnChoice,computerChoice)})
+
+btnPaper.addEventListener("click",()=>{
+    humanBtnChoice="Paper"
+    playRound(humanBtnChoice,computerChoice)})
+
+btnScissors.addEventListener("click",()=>{
+    humanBtnChoice="Scissors"
+    playRound(humanBtnChoice,computerChoice)})
+
+
 
 function computerChoice() {
+
     let num = Math.floor(Math.random() * 3)
     if (num === 0) {
         return "Rock"
@@ -16,17 +37,9 @@ function computerChoice() {
     }
 }
 
-function humanChoice() {
-    let a = prompt("Enter Your Value: ")
-    let result = stringModifier(a)
-    return result
-    function stringModifier(val) {
-        return String(val).charAt(0).toUpperCase() + String(val).slice(1).toLowerCase()
-    }
-}
-
 function playRound(func1, func2) {
-    let human = func1()
+    roundNumber += 1
+    let human = func1
     let computer = func2()
     let winner = null
     let winnerName
@@ -94,13 +107,3 @@ function finalWinner() {
     console.log("-")
     console.log("---The final is Winner" + final + "---")
 }
-
-function playGame() {
-    for (i = 1; i < 6; i++) {
-        roundNumber += 1
-        playRound(humanChoice, computerChoice)
-    }
-    finalWinner()
-}
-
-
