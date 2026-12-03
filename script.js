@@ -85,12 +85,26 @@ function playRound(func1, func2) {
         winnerName = "(No)"
     }
 
-    console.log(`:---Round-${roundNumber}---:`)
-    console.log("Human Score is : " + humanScore)
-    console.log("You uses " + human)
-    console.log("Computer Score is : " + computerScore)
-    console.log("Computer uses " + computer)
-    console.log(`Winner is ${winnerName} : ${logicLine} `)
+    /* This is the section of displaying results. */
+    let logRoundNumber = document.createElement("p")
+    logRoundNumber.innerHTML = `
+        Round Number: ${roundNumber} <br>
+        Human Score is: ${humanScore} (You used ${human}) <br>
+        Computer Score is: ${computerScore} (Computer used ${computer}) <br>
+        Winner is ${winnerName}: ${logicLine}
+    `;
+    logResult.appendChild(logRoundNumber)
+
+    let logFinalWinner = document.createElement("h2")
+    if(humanScore === 5){
+        logFinalWinner.textContent = `The Final Winner is Ahmed`
+        logRoundNumber.innerHTML =""
+    }
+    else if (computerScore === 5){
+        logFinalWinner.textContent = `The Final Winner is Computer`
+        logRoundNumber.innerHTML =""
+    }
+    logResult.appendChild(logFinalWinner)
 }
 
 function finalWinner() {
@@ -107,3 +121,5 @@ function finalWinner() {
     console.log("-")
     console.log("---The final is Winner" + final + "---")
 }
+
+
