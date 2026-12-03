@@ -107,19 +107,4 @@ function playRound(func1, func2) {
     logResult.appendChild(logFinalWinner)
 }
 
-function finalWinner() {
-    if (humanScore > computerScore) {
-        final = "Ahmed"
-    }
-    else if (computerScore > humanScore) {
-        final = "Computer"
-    }
-    else {
-        final = "No-one"
-    }
-    console.log("-")
-    console.log("-")
-    console.log("---The final is Winner" + final + "---")
-}
-
 
